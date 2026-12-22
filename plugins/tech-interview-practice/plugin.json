@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tech-interview-practice",
+  "version": "0.1.0",
+  "description": "Prepare for technical interviews with coding practice, hints when you need them, and feedback to help you improve.",
+  "author": {
+    "name": "Christopher Jordan",
+    "url": "https://pushpace.net/"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Tech Interview Practice",
+        "developerName": "Christopher Jordan",
+        "websiteURL": "https://pushpace.net/",
+        "shortDescription": "Practice coding interviews",
+        "longDescription": "Practice coding interviews by problem category. Work through a question with an interviewer, ask for hints when you need them, and get feedback and coaching after the session. Start with basic data structures: arrays, lists, maps, and sets.",
+        "category": "Education & Research",
+        "capabilities": [],
+        "defaultPrompt": [
+          "Help me practice for a coding interview."
+        ]
+      }
+    }
+  }
+}

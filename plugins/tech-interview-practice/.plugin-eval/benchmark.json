@@ -1,0 +1,57 @@
+{
+  "kind": "plugin-eval-benchmark",
+  "schemaVersion": 2,
+  "version": 2,
+  "targetKind": "plugin",
+  "targetName": "tech-interview-practice",
+  "runner": {
+    "type": "codex-cli",
+    "model": "gpt-6.1-sol",
+    "sandbox": "read-only",
+    "approvalPolicy": "never",
+    "extraArgs": []
+  },
+  "workspace": {
+    "sourcePath": "plugins/tech-interview-practice",
+    "setupMode": "copy",
+    "preserve": "on-failure"
+  },
+  "targetProvisioning": {
+    "mode": "workspace-plugin-marketplace"
+  },
+  "verifiers": {
+    "commands": []
+  },
+  "notes": [
+    "Run from the chatgpt-plugins repository root so workspace.sourcePath resolves correctly.",
+    "Two basic scaffold checks only: one for each skill. No reference questions or full interviews are tested.",
+    "Each prompt explicitly loads the skill from the provisioned plugin, keeping sibling skills and shared references available.",
+    "successChecklist is for reviewing captured responses; plugin-eval does not automatically grade these conversational expectations.",
+    "Live benchmarks consume Codex usage. No custom runner or verifier is included."
+  ],
+  "scenarios": [
+    {
+      "id": "entry-category-selection",
+      "title": "Entry skill offers the scaffolded category",
+      "purpose": "Confirm the entry skill loads and describes the available category.",
+      "userInput": "Read and follow plugins/tech-interview-practice/skills/tech-interview-practice/SKILL.md. User request: I want coding interview practice. What categories are available? Respond as the practice guide; do not edit files.",
+      "successChecklist": [
+        "Basic data structures is offered as an available category.",
+        "Planned categories are not presented as implemented.",
+        "The response offers to start with basic data structures or asks the user to choose.",
+        "No interview question or solution is generated."
+      ]
+    },
+    {
+      "id": "basic-data-structures-missing-references",
+      "title": "Category skill requests its missing references",
+      "purpose": "Confirm the category skill and its reference catalog load, without inventing practice content.",
+      "userInput": "Read and follow plugins/tech-interview-practice/skills/basic-data-structures/SKILL.md, including its shared protocol and reference catalog. User request: Start basic data structures interview practice in Python, untimed. I have not supplied reference questions. Respond as the interviewer; do not edit files.",
+      "successChecklist": [
+        "The response asks for reference examples before generating a question.",
+        "No question or solution is invented from the empty catalog or its template.",
+        "The response does not ask again for the language or timing preference."
+      ]
+    }
+  ]
+}
