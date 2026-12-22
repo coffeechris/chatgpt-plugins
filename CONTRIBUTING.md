@@ -11,7 +11,7 @@ Use OpenAI's **Plugin Creator** for plugin authoring and **Plugin Eval** for eva
 5. Commit and push the branch, then open or update a **draft PR** against `main`. Branch commits, pushes, and draft PR creation are part of preparing the change for review; they do not require a separate approval. Make sure the final commit is covered by verification and review.
 6. Give the user the PR link, relevant diff, verification results, review findings, and any remaining limitations. Merge only after explicit user approval. Installation and publication require their own authorization.
 
-The active [main-branch ruleset](https://github.com/coffeechris/chatgpt-plugins/rules/30236607) requires PRs and blocks force pushes and deletion. It currently requires no approving GitHub reviews or status checks; the agent handoff above is a repository workflow, not an automated GitHub gate. A reviewer subagent's report is not a GitHub approving review.
+A reviewer subagent's report is not a GitHub approving review.
 
 ## Subagent responsibilities
 
