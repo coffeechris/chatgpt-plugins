@@ -20,8 +20,8 @@ This repository is a marketplace of independent plugins targeting ChatGPT Web an
 
 ## Verification and review handoff
 
-- The main agent implements changes, then delegates verification to the project `verifier` agent and independent diff review to the project `reviewer` agent. Use the native definitions in `.codex/agents/`; follow `CONTRIBUTING.md` for the full workflow.
+- The main agent implements changes, then delegates verification to a native general-purpose subagent with a scoped verification task and independent diff review to the native reviewer. Use the existing Codex agents; do not create custom agent definitions. Follow `CONTRIBUTING.md` for the full workflow.
 - Give each agent the change scope and base/head revisions. Include uncommitted and new files when checking a working tree. They may work in parallel on a stable diff; only the main agent fixes source files. Pass verification results to the reviewer before finalizing the review.
 - Wait for both reports. Address actionable findings and rerun affected checks or request a focused re-review after fixes. If an agent or required check cannot run, report the blocker instead of silently substituting a self-review or claiming readiness.
-- These delegation instructions apply to the main agent. Verifier and reviewer subagents perform their assigned jobs and return; they must not recursively delegate this workflow.
+- These delegation instructions apply to the main agent. The verification subagent and native reviewer perform their assigned jobs and return; they must not recursively delegate this workflow.
 - Before handing the draft PR to the user, confirm the final commit is covered by verification and review, summarize results and unresolved limitations in the PR, and provide a clickable PR/diff link. Agent review does not count as a GitHub approving review.

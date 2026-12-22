@@ -6,7 +6,7 @@ Use OpenAI's **Plugin Creator** for plugin authoring and **Plugin Eval** for eva
 
 1. Agree on the scope and start a focused `codex/<change-name>` branch from up-to-date `main`. Keep unrelated changes in separate PRs.
 2. Implement the change and update its documentation and existing evals as needed.
-3. Give the `verifier` and `reviewer` subagents the scope and base/head revisions. For a working-tree review, explicitly include uncommitted and new files. They can work in parallel while the main agent keeps the diff stable.
+3. Give a native general-purpose subagent a scoped verification task, and give the native reviewer the independent diff review. Supply the scope and base/head revisions to both. For a working-tree review, explicitly include uncommitted and new files. They can work in parallel while the main agent keeps the diff stable.
 4. Wait for both reports, share verification results with the reviewer, and address actionable findings. Rerun affected checks and request a focused re-review after fixes. Report blockers rather than calling blocked checks or reviews complete.
 5. Commit and push the branch, then open or update a **draft PR** against `main`. Branch commits, pushes, and draft PR creation are part of preparing the change for review; they do not require a separate approval. Make sure the final commit is covered by verification and review.
 6. Give the user the PR link, relevant diff, verification results, review findings, and any remaining limitations. Merge only after explicit user approval. Installation and publication require their own authorization.
@@ -17,12 +17,12 @@ The active [main-branch ruleset](https://github.com/coffeechris/chatgpt-plugins/
 
 | Agent | Responsibility | Output |
 | --- | --- | --- |
-| [Verifier](.codex/agents/verifier.toml) | Run relevant checks using official tooling and assess captured eval responses against their checklists. | Checks performed, evidence, passed/failed expectations, blockers, and coverage gaps. |
-| [Reviewer](.codex/agents/reviewer.toml) | Independently inspect the diff for correctness, regressions, scope, conflicting instructions, and missing coverage. | Prioritized findings with file/line references and suggested fixes, or no actionable findings with limitations. |
+| General-purpose subagent, assigned verification | Run relevant checks using official tooling and assess captured eval responses against their checklists. | Checks performed, evidence, passed/failed expectations, blockers, and coverage gaps. |
+| Native reviewer | Independently inspect the diff for correctness, regressions, scope, conflicting instructions, and missing coverage. | Prioritized findings with file/line references and suggested fixes, or no actionable findings with limitations. |
 
-These are native project-scoped Codex agent definitions. Codex discovers `.codex/agents/*.toml` in supported local clients. They inherit the parent session's model, reasoning settings, and permissions. Their instructions prohibit source edits; that instruction is not a separate read-only sandbox. The verifier may generate reports and ignored eval artifacts. The main agent owns implementation, fixes, commits, and PRs.
+Use Codex's existing general-purpose subagent and native reviewer. The verification task should specify relevant checks and require evidence-based assessment of captured eval responses. Neither should edit implementation files, commit, push, open PRs, merge, or delegate further. The main agent owns fixes and PR preparation; verification may produce generated reports and ignored eval artifacts.
 
-Use the configured roles when the client exposes them. If the current session cannot discover or spawn them, report the limitation and use a fresh supported Codex session before claiming the handoff is complete. Do not silently replace an independent review with the main agent reviewing its own work. See [Codex's custom-agent documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents).
+Do not add custom agent definitions or an agent framework. Use the native reviewer exposed by the client; `codex review` is the CLI review entry point. If a required native capability is unavailable, report the blocker rather than silently replacing independent review with self-review.
 
 ## Scaffold a new plugin
 
@@ -43,7 +43,7 @@ The verifier checks relevant manifests, skill metadata, links, marketplace paths
 
 For plugin behavior or executable eval configuration changes, run the relevant existing Plugin Eval scenarios through Codex. Read the captured responses and assess every `successChecklist` expectation; Plugin Eval 0.1.2 does not automatically grade those checklists. Fix failures and rerun affected scenarios. Use the official tooling rather than adding custom eval infrastructure.
 
-Documentation-only changes that do not affect behavior or eval configuration need documentation validation rather than another model benchmark. For agent configuration changes, validate the native configuration and check discovery and execution when supported. Be clear about what was exercised versus only inspected.
+Documentation-only changes that do not affect behavior or eval configuration need documentation validation rather than another model benchmark. Be clear about what was exercised versus only inspected.
 
 Distinguish static checks, completed model runs, reviewed expectations, and verified installation in reports. Codex behavior is this project's working proxy for ChatGPT Web behavior, not actual Web testing.
 
@@ -58,4 +58,4 @@ The repo marketplace distributes plugin source. Adding a catalog entry makes a p
 - Each plugin's `ARCHITECTURE.md`: design and extension points.
 - Each plugin's `EVALUATION.md`: scenarios, execution instructions, and result interpretation.
 
-Keep authored benchmark configuration in Git and generated run artifacts out of Git. When needed, standalone archives contain only the selected plugin's runtime files and supporting resources. Agent definitions and PR templates belong to this repository's development harness, not an installable plugin.
+Keep authored benchmark configuration in Git and generated run artifacts out of Git. When needed, standalone archives contain only the selected plugin's runtime files and supporting resources. The PR template belongs to this repository's development workflow, not an installable plugin.
