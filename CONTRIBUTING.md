@@ -47,6 +47,8 @@ Documentation-only changes that do not affect behavior or eval configuration nee
 
 Distinguish static checks, completed model runs, reviewed expectations, and verified installation in reports. Codex behavior is this project's working proxy for ChatGPT Web behavior, not actual Web testing.
 
+Track Plugin Eval's reliability and performance using its existing reports and run artifacts. When an issue appears, record the tool/model versions, scenario, observed behavior, and reproduction steps in a repository issue or PR. Distinguish tool overhead from model usage and task complexity. If a tool change is warranted, aim for a focused, tested fix and a PR to OpenAI's upstream repository rather than maintaining a private workaround. Do not add a separate tracking or eval framework.
+
 The repo marketplace distributes plugin source. Adding a catalog entry makes a plugin discoverable; install through the host's Plugins settings to check installation when authorized. Source changes alone do not prove an installed cached copy has refreshed.
 
 ## Documentation and artifacts
