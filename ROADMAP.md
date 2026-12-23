@@ -19,6 +19,12 @@ Future scope for this marketplace. These are possible next steps, not implemente
 
 Each category should have its own skill and reference examples. References calibrate the category's core concepts and approximate difficulty; they do not need to cover every possible problem type.
 
+### Evaluate category skill boundaries
+
+The plugin exists because ordinary ChatGPT Web conversations generated inconsistent practice questions. Consistently relevant, useful questions are the goal; reducing duplicated instructions is secondary.
+
+Keep separate category skills while practice establishes their boundaries and guidance. When advanced data structures is added, compare the categories using practice feedback and evals. Consider consolidating skills only if the evidence shows that explicit category selection and organized references preserve question quality and consistency. Similar-looking instructions alone are not a reason to collapse the skills.
+
 ### Broaden the terminology
 
 As algorithm and system design skills are introduced, broaden data-structure-specific descriptions and shared guidance to cover each category's core concepts. For example: “Bundled examples calibrate the category's core concepts and approximate difficulty.”
