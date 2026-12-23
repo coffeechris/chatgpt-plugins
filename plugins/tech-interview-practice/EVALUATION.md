@@ -6,11 +6,11 @@ Use OpenAI's **Plugin Eval** in Codex to run the checks in [`.plugin-eval/benchm
 
 | Request | Expected behavior |
 | --- | --- |
-| “Give me a basic data structures practice question in Java.” | The entry skill selects an appropriate bundled reference and generates one question. |
-| “I want to practice maps in Java. Can you give me a question?” | Generate one reference-guided question centered on keyed data and updates. |
-| “Can I get an array question in Java?” | Adapt an appropriate bundled reference to array inputs and an array-compatible contract. |
+| “Give me a basic data structures practice question in Java.” | The entry skill generates one question with basic data structures central to its solution and roughly comparable difficulty. |
+| “I want to practice maps in Java. Can you give me a question?” | Generate one question centered on keyed data, not a renamed inventory-command processor. |
+| “Can I get an array question in Java?” | Generate one question with arrays central to its solution, not a reskinned allocation task. |
 
-Each request also specifies an untimed session. The cases do not name a reference question; choosing a suitable reference is part of the skill's job. Review relevance, completeness, correct examples, and absence of unsolicited solutions without requiring particular wording, a story, or an exact reference choice.
+Each request also specifies an untimed session. The cases do not name a reference question. Review category alignment, approximate difficulty, completeness, correct examples, and absence of unsolicited solutions. The problem type and algorithm can differ from the references. Reject superficial reskins of their command-processing and allocation tasks without requiring a particular replacement problem.
 
 Keep this suite small while the user works through practice problems and the instructions are tuned. Multi-turn hint, feedback, and full-interview cases are deferred until that experience is established.
 
@@ -42,7 +42,7 @@ The checks load the skills explicitly. They do not test automatic skill selectio
 
 ## Verification status
 
-- All three ordinary-request cases completed with `gpt-6.1-sol` and passed response review: 5 expectations each for general, map, and array questions. Each case was run once; these results do not establish full-interview behavior or question diversity across repeated requests.
+- All three ordinary-request cases completed with `gpt-6.1-sol` and passed review of all 15 expectations under the revised calibration and novelty criteria. They generated different underlying tasks from the references, with correct examples and no solutions or hints. Each case was sampled once; repeated-question diversity and full interviews remain untested.
 - Manifests, skill metadata, links, marketplace entries, and scenario paths were checked locally.
 - Marketplace installation and full interview behavior remain unverified.
 

@@ -47,9 +47,9 @@ public List<Allocation> fulfill(
 
 The primary competency is coordinated traversal of two lists using independent indexes and remaining quantities. The relationship between the lists is not one-to-one: either side may advance without the other advancing.
 
-Generated variants should preserve ordered consumption, partial allocation, and construction of an output describing interactions between the two lists. Do not turn this into an optimization problem, reorder the inputs, or require sorting or a greedy choice among alternatives.
+Use this example to calibrate traversal, index/state management, result construction, and approximate challenge level. Generated list or array questions may have different tasks and reasoning. They need not consume quantities, allocate between two inputs, or return allocation records. The important requirement is that list or array manipulation remains central to the solution.
 
-Expected reasoning: track a current position and remaining quantity on each side, allocate the smaller remainder, and advance each side when exhausted. With efficient sequential access, time is O(n + m), where n and m are the input lengths. Auxiliary traversal state is O(1), excluding the output. Output space is O(k), where k is the number of allocations.
+For this reference, the expected reasoning is to track a current position and remaining quantity on each side, allocate the smaller remainder, and advance each side when exhausted. With efficient sequential access, time is O(n + m), where n and m are the input lengths. Auxiliary traversal state is O(1), excluding the output. Output space is O(k), where k is the number of allocations. This describes the reference solution, not a required algorithm for generated questions.
 
 Useful cases include exact exhaustion on both sides, one order spanning batches, one batch serving multiple orders, insufficient inventory, and surplus inventory. The original question does not specify numeric limits or empty-list behavior; define these in generated questions if relevant. Do not impose an input-mutation rule that was not stated.
 

@@ -40,9 +40,9 @@ public Map<String, Integer> process(String commands)
 
 The primary competency is map manipulation and state management while processing an ordered sequence of parsed commands. It is not primarily a list-traversal problem.
 
-Generated variants should preserve sequential updates to values keyed by an identifier, including replacement and a lower bound of zero. Keep parsing straightforward; do not introduce expression evaluation, sorting, advanced data structures, or an unrelated algorithmic insight.
+Use this example to calibrate practical manipulation of keyed data and approximate implementation effort. Generated map questions may use different tasks and reasoning, such as grouping, matching, or counting; they need not process commands, replace values, or enforce a zero floor. These alternatives are illustrative, not an exhaustive list.
 
-Expected reasoning: split the input into commands and update a map as each command is processed. With ordinary hash-map assumptions, processing is linear in the input length, with storage for distinct products plus any parsing allocations.
+For this reference, the expected reasoning is to split the input into commands and update a map as each command is processed. With ordinary hash-map assumptions, processing is linear in the input length, with storage for distinct products plus any parsing allocations. This describes the reference solution, not a required algorithm for generated questions.
 
 The original question does not specify empty-input behavior, numeric limits, or whether a product referenced only by `REMOVE` must appear in the result. Define these details explicitly in a generated question if they are relevant rather than treating them as hidden requirements.
 

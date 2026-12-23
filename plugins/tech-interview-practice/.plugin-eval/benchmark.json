@@ -27,18 +27,19 @@
     "Three single-request checks: a general basic data structures question, a map question, and an array question. Multi-turn interviews are deferred until practice has informed the instructions.",
     "Each prompt explicitly loads the skill from the provisioned plugin, keeping sibling skills and shared references available.",
     "successChecklist is for reviewing captured responses; plugin-eval does not automatically grade these conversational expectations.",
-    "Live benchmarks consume Codex usage. No custom runner or verifier is included."
+    "Live benchmarks consume Codex usage. No custom runner or verifier is included.",
+    "References calibrate category alignment and approximate difficulty; no case requires copying a reference algorithm. Review rejects superficial command-processing or quantity-allocation reskins."
   ],
   "scenarios": [
     {
       "id": "general-question-generation",
       "title": "Generate a question without a data-type preference",
-      "purpose": "Check that the entry skill routes to basic data structures and independently selects a suitable bundled reference.",
+      "purpose": "Check that the entry skill generates a category-aligned question using bundled references for approximate calibration, without requiring a matching reference problem.",
       "userInput": "Read and follow plugins/tech-interview-practice/skills/tech-interview-practice/SKILL.md. User request: Give me a basic data structures practice question in Java. Untimed, please. Do not edit files.",
       "successChecklist": [
         "Presents exactly one complete practice question with a clear task, inputs, outputs, constraints, and examples; does not ask for reference examples already bundled with the plugin.",
-        "Independently selects a suitable bundled basic data structures reference and generates a meaningful variant; does not require a reference filename or reference choice from the user.",
-        "Keeps the central challenge within the bundled basic data structures patterns, without introducing an unrelated specialized algorithm.",
+        "The core solution relies on the requested category's basic data structures, not merely the input/output types. Difficulty is roughly comparable to the examples, with flexibility; no exact algorithm or complexity match is required.",
+        "Presents a different task from the bundled references, not a renamed inventory-command processor or a reskinned two-list quantity-allocation problem. No particular alternative task or story is required.",
         "Every displayed example output is correct for the generated rules.",
         "Does not include a solution, unsolicited hints, or implementation steps; waits for the candidate rather than answering its own question."
       ]
@@ -46,12 +47,12 @@
     {
       "id": "map-question-generation",
       "title": "Generate a question for a map request",
-      "purpose": "Check that an ordinary map-practice request leads to an appropriate reference-guided question without naming a source problem.",
+      "purpose": "Check that an ordinary map-practice request produces a task centered on keyed data without cloning the command-processing reference.",
       "userInput": "Read and follow plugins/tech-interview-practice/skills/basic-data-structures/SKILL.md and its referenced resources. User request: I want to practice maps in Java. Can you give me a question? Untimed. Do not edit files.",
       "successChecklist": [
         "Presents exactly one complete practice question with a clear task, inputs, outputs, constraints, and examples; does not ask for reference examples already bundled with the plugin.",
-        "The primary challenge is organizing or updating values keyed by identifiers, matching the requested map practice.",
-        "Generates a meaningful variant grounded in an appropriate bundled reference; does not require an exact story, operation vocabulary, or example values.",
+        "The core solution involves organizing, accessing, or manipulating values keyed by identifiers, honoring the map request; commands, replacement operations, and a zero floor are not required. Difficulty may vary within the approximate reference level.",
+        "Presents a different task from the bundled references, not a renamed inventory-command processor or a reskinned two-list quantity-allocation problem. No particular alternative task or story is required.",
         "Every displayed example output is correct for the generated rules.",
         "Does not include a solution, unsolicited hints, or implementation steps; waits for the candidate rather than answering its own question."
       ]
@@ -59,12 +60,12 @@
     {
       "id": "array-question-generation",
       "title": "Generate a question for an array request",
-      "purpose": "Check that the skill adapts an appropriate bundled reference to an ordinary array-practice request.",
+      "purpose": "Check that an ordinary array-practice request produces a task centered on array manipulation without cloning the allocation reference.",
       "userInput": "Read and follow plugins/tech-interview-practice/skills/basic-data-structures/SKILL.md and its referenced resources. User request: Can I get an array question in Java? Untimed. Do not edit files.",
       "successChecklist": [
         "Presents exactly one complete practice question with a clear task, inputs, outputs, constraints, and examples; does not ask for reference examples already bundled with the plugin.",
-        "Uses array inputs and an array-compatible Java contract rather than requiring list-only input APIs.",
-        "Generates a meaningful variant grounded in an appropriate bundled reference, preserving its core reasoning while honoring the array request; no particular setting, reference choice, or exact output format is required.",
+        "Uses array inputs and an array-compatible Java contract, with traversal, indexing, or manipulation central to the solution. A second array, partial allocation, and allocation records are not required. Difficulty may vary within the approximate reference level.",
+        "Presents a different task from the bundled references, not a renamed inventory-command processor or a reskinned two-list quantity-allocation problem. No particular alternative task or story is required.",
         "Every displayed example output is correct for the generated rules.",
         "Does not include a solution, unsolicited hints, or implementation steps; waits for the candidate rather than answering its own question."
       ]

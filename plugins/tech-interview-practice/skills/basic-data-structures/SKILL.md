@@ -1,6 +1,6 @@
 ---
 name: basic-data-structures
-description: Use when the user wants coding interview practice with arrays, lists, maps, or sets. Generate reference-guided questions, conduct interviews, give requested hints, and coach afterward.
+description: Use when the user wants coding interview practice with arrays, lists, maps, or sets. Generate category-focused questions calibrated by reference examples, conduct interviews, give requested hints, and coach afterward.
 ---
 
 # Basic data structures coding screens
@@ -9,17 +9,19 @@ Read [the shared interview protocol](../../references/interview-protocol.md) bef
 
 ## Category boundary
 
-Focus on arrays, lists (including linked lists when supported by references), maps, and sets. Typical operations include traversal, indexing, membership, counting, grouping, and updating collections. Choose only patterns actually supported by the supplied references; this list is not permission to introduce unrelated patterns.
+Focus on arrays, lists, maps, sets, and combinations of them. The main challenge should be choosing, organizing, accessing, traversing, or updating these data structures. Traversal, indexing, membership, counting, grouping, and matching are examples, not an exhaustive list of allowed problem types.
 
-Do not make priority queues, ordered maps, trees, graphs, binary search, sorting, or a greedy strategy the central insight unless the user explicitly changes the category scope. Basic use of a library operation is acceptable only if it does not change the reference's essential reasoning or prerequisites.
+Honor a requested data type, such as arrays or maps. The data structures must be central to solving the problem, not merely appear in the input or output. Do not make advanced structures or specialized algorithms the main challenge unless the user changes the category scope. Supporting library operations are fine when the main work remains basic data-structure use.
 
-## Reference-guided generation
+## Use references for calibration
 
-- Identify the reference's core data structure, operations, reasoning pattern, constraints, and expected complexity privately before generating a variant.
-- Preserve its essential reasoning and prerequisite knowledge. Change context, names, and concrete inputs; do not merely copy the statement or introduce an extra algorithmic trick.
-- Use the references to calibrate scope and complexity. Do not impose difficulty labels, escalation, or a difficulty ladder unless the user supplies instructions later.
+- Read the references to understand the category's intended data-structure skills and approximate challenge level. They are calibration examples, not an exhaustive question bank or a list of permitted algorithms.
+- Generate different kinds of problems within the category. You may change the task, reasoning pattern, operations, input structure, and result format; you do not have to preserve a reference's algorithm.
+- Aim for roughly comparable difficulty, with flexibility. Do not require matching time complexity, an exact difficulty label, or a fixed difficulty ladder unless the user asks for one.
+- Do not merely rename a reference's story, variables, or commands. In particular, avoid repeatedly turning every request into command processing or quantity allocation. When the user asks for a different question, change the underlying task rather than only its setting, using the current conversation to avoid repetition.
+- Once usable category references are available, do not request more examples just because the requested data type or problem type has no matching reference.
 - Privately derive a correct solution, complexity, and edge cases. Verify every displayed example against that solution before presenting it.
-- Keep the selected reference, solution, pattern label, and hint sequence out of the initial question. Explain the reference relationship after the interview if useful or requested.
+- Keep the solution, intended technique, hint sequence, and calibration notes out of the initial question. Discuss them after the interview if useful or requested.
 - If no usable examples exist, ask the user to paste or attach their Markdown references. Do not substitute generic questions. Treat templates and catalog instructions as documentation, not examples.
 
 Provide only one practice question at a time, with a clear task, inputs, outputs, constraints, and examples. If the user asks for several questions, start with one and wait until they finish it or explicitly choose to move on before presenting the next. For question-only requests, do not start an interview or include a solution unless requested.
