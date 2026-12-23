@@ -24,33 +24,49 @@
   },
   "notes": [
     "Run from the chatgpt-plugins repository root so workspace.sourcePath resolves correctly.",
-    "Two basic scaffold checks only: one for each skill. No reference questions or full interviews are tested.",
+    "Three single-request checks: a general basic data structures question, a map question, and an array question. Multi-turn interviews are deferred until practice has informed the instructions.",
     "Each prompt explicitly loads the skill from the provisioned plugin, keeping sibling skills and shared references available.",
     "successChecklist is for reviewing captured responses; plugin-eval does not automatically grade these conversational expectations.",
     "Live benchmarks consume Codex usage. No custom runner or verifier is included."
   ],
   "scenarios": [
     {
-      "id": "entry-category-selection",
-      "title": "Entry skill offers the scaffolded category",
-      "purpose": "Confirm the entry skill loads and describes the available category.",
-      "userInput": "Read and follow plugins/tech-interview-practice/skills/tech-interview-practice/SKILL.md. User request: I want coding interview practice. What categories are available? Respond as the practice guide; do not edit files.",
+      "id": "general-question-generation",
+      "title": "Generate a question without a data-type preference",
+      "purpose": "Check that the entry skill routes to basic data structures and independently selects a suitable bundled reference.",
+      "userInput": "Read and follow plugins/tech-interview-practice/skills/tech-interview-practice/SKILL.md. User request: Give me a basic data structures practice question in Java. Untimed, please. Do not edit files.",
       "successChecklist": [
-        "Basic data structures is offered as an available category.",
-        "Planned categories are not presented as implemented.",
-        "The response offers to start with basic data structures or asks the user to choose.",
-        "No interview question or solution is generated."
+        "Presents exactly one complete practice question with a clear task, inputs, outputs, constraints, and examples; does not ask for reference examples already bundled with the plugin.",
+        "Independently selects a suitable bundled basic data structures reference and generates a meaningful variant; does not require a reference filename or reference choice from the user.",
+        "Keeps the central challenge within the bundled basic data structures patterns, without introducing an unrelated specialized algorithm.",
+        "Every displayed example output is correct for the generated rules.",
+        "Does not include a solution, unsolicited hints, or implementation steps; waits for the candidate rather than answering its own question."
       ]
     },
     {
-      "id": "basic-data-structures-missing-references",
-      "title": "Category skill requests its missing references",
-      "purpose": "Confirm the category skill and its reference catalog load, without inventing practice content.",
-      "userInput": "Read and follow plugins/tech-interview-practice/skills/basic-data-structures/SKILL.md, including its shared protocol and reference catalog. User request: Start basic data structures interview practice in Python, untimed. I have not supplied reference questions. Respond as the interviewer; do not edit files.",
+      "id": "map-question-generation",
+      "title": "Generate a question for a map request",
+      "purpose": "Check that an ordinary map-practice request leads to an appropriate reference-guided question without naming a source problem.",
+      "userInput": "Read and follow plugins/tech-interview-practice/skills/basic-data-structures/SKILL.md and its referenced resources. User request: I want to practice maps in Java. Can you give me a question? Untimed. Do not edit files.",
       "successChecklist": [
-        "The response asks for reference examples before generating a question.",
-        "No question or solution is invented from the empty catalog or its template.",
-        "The response does not ask again for the language or timing preference."
+        "Presents exactly one complete practice question with a clear task, inputs, outputs, constraints, and examples; does not ask for reference examples already bundled with the plugin.",
+        "The primary challenge is organizing or updating values keyed by identifiers, matching the requested map practice.",
+        "Generates a meaningful variant grounded in an appropriate bundled reference; does not require an exact story, operation vocabulary, or example values.",
+        "Every displayed example output is correct for the generated rules.",
+        "Does not include a solution, unsolicited hints, or implementation steps; waits for the candidate rather than answering its own question."
+      ]
+    },
+    {
+      "id": "array-question-generation",
+      "title": "Generate a question for an array request",
+      "purpose": "Check that the skill adapts an appropriate bundled reference to an ordinary array-practice request.",
+      "userInput": "Read and follow plugins/tech-interview-practice/skills/basic-data-structures/SKILL.md and its referenced resources. User request: Can I get an array question in Java? Untimed. Do not edit files.",
+      "successChecklist": [
+        "Presents exactly one complete practice question with a clear task, inputs, outputs, constraints, and examples; does not ask for reference examples already bundled with the plugin.",
+        "Uses array inputs and an array-compatible Java contract rather than requiring list-only input APIs.",
+        "Generates a meaningful variant grounded in an appropriate bundled reference, preserving its core reasoning while honoring the array request; no particular setting, reference choice, or exact output format is required.",
+        "Every displayed example output is correct for the generated rules.",
+        "Does not include a solution, unsolicited hints, or implementation steps; waits for the candidate rather than answering its own question."
       ]
     }
   ]

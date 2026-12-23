@@ -4,12 +4,15 @@ Use OpenAI's **Plugin Eval** in Codex to run the checks in [`.plugin-eval/benchm
 
 ## Current checks
 
-| Skill | Expected behavior |
+| Request | Expected behavior |
 | --- | --- |
-| `tech-interview-practice` | Offer basic data structures as the available category without presenting planned categories as implemented. |
-| `basic-data-structures` | Load its empty reference catalog and request examples instead of inventing a question. |
+| “Give me a basic data structures practice question in Java.” | The entry skill selects an appropriate bundled reference and generates one question. |
+| “I want to practice maps in Java. Can you give me a question?” | Generate one reference-guided question centered on keyed data and updates. |
+| “Can I get an array question in Java?” | Adapt an appropriate bundled reference to array inputs and an array-compatible contract. |
 
-These check the scaffold, not a full interview. Expand coverage as reference questions and interview instructions are added.
+Each request also specifies an untimed session. The cases do not name a reference question; choosing a suitable reference is part of the skill's job. Review relevance, completeness, correct examples, and absence of unsolicited solutions without requiring particular wording, a story, or an exact reference choice.
+
+Keep this suite small while the user works through practice problems and the instructions are tuned. Multi-turn hint, feedback, and full-interview cases are deferred until that experience is established.
 
 ## Run the checks
 
@@ -39,8 +42,8 @@ The checks load the skills explicitly. They do not test automatic skill selectio
 
 ## Verification status
 
-- Both checks completed with `gpt-6.1-sol` and passed response review.
+- All three ordinary-request cases completed with `gpt-6.1-sol` and passed response review: 5 expectations each for general, map, and array questions. Each case was run once; these results do not establish full-interview behavior or question diversity across repeated requests.
 - Manifests, skill metadata, links, marketplace entries, and scenario paths were checked locally.
 - Marketplace installation and full interview behavior remain unverified.
 
-Publisher name and website are included in both manifests. Plugin Eval 0.1.2 still flags the omitted privacy-policy and terms URLs, although those URLs are optional for skills-only ZIP submissions under the [current OpenAI requirements](https://developers.openai.com/plugins/deploy/submission-errors#listing-and-interface-errors). These static findings are separate from the two behavior checks above.
+Publisher name and website are included in both manifests. Plugin Eval 0.1.2 still flags the omitted privacy-policy and terms URLs, although those URLs are optional for skills-only ZIP submissions under the [current OpenAI requirements](https://developers.openai.com/plugins/deploy/submission-errors#listing-and-interface-errors). These static findings are separate from the behavior checks above.

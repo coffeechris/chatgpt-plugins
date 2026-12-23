@@ -20,7 +20,10 @@ skills/
   tech-interview-practice/SKILL.md
   basic-data-structures/
     SKILL.md
-    references/questions.md
+    references/
+      questions.md
+      map-inventory-command-processor.md
+      list-order-fulfillment.md
 ```
 
 `plugin.json` is the portable manifest. The synchronized `.codex-plugin/plugin.json` compatibility manifest lets Plugin Eval 0.1.2 recognize this directory as a plugin. Keep both manifests' identity, version, and presentation aligned.
@@ -29,9 +32,9 @@ skills/
 
 ## Development stages
 
-The current scaffold establishes the entry skill, category boundary, shared protocol, empty reference catalog, and two basic checks. Its interview instructions are an initial draft for review.
+The entry skill, category skill, and shared protocol are in place. Basic data structures now has two bundled references: one for map-based command processing and one for coordinated list traversal. Both remain examples within the same category skill.
 
-After scaffold approval and check-in, add the basic data structures references and refine the initial interview instructions with the user in ChatGPT Web. Bring the resulting material into these source files, then test and iterate here using Codex and Plugin Eval. Difficulty instructions can be added later if needed.
+Use the native Plugin Eval checks to inspect generated question quality, then refine the references and interview instructions through practice. Full interview sessions and later categories remain future work. Difficulty instructions can be added later if needed.
 
 ## Add a category
 

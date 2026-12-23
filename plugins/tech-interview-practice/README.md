@@ -2,7 +2,7 @@
 
 Practice coding interviews with questions modeled on reference examples bundled with the plugin, hints when requested, and coaching after the session.
 
-**Status:** scaffold. Basic data structures is the first category; its bundled reference questions are still pending. The two basic scaffold evals passed checklist review in Codex. Full interview behavior and plugin installation remain unverified.
+**Status:** initial basic data structures references are bundled: inventory command processing (maps) and order fulfillment (lists). Question-generation checks are included; full interview behavior and plugin installation remain unverified.
 
 ## Skills
 
@@ -25,7 +25,7 @@ Difficulty follows the reference examples. Session context stays in the conversa
 
 ## Reference examples
 
-Each category ships with its own curated Markdown reference examples. You do not need to supply examples for ordinary use once they are bundled. The [basic data structures catalog](skills/basic-data-structures/references/questions.md) is currently a placeholder; until it is populated, the skill will request examples before generating questions.
+Each category ships with its own curated Markdown reference examples. You do not need to supply examples for ordinary use once they are bundled. The [basic data structures catalog](skills/basic-data-structures/references/questions.md) links to the map and list examples used to generate practice questions.
 
 To add or improve bundled references, submit a pull request to this repository with changes to the relevant category's reference catalog. Accepted changes become part of a subsequent plugin update.
 
@@ -34,4 +34,4 @@ You can also paste or attach examples during a practice conversation. Those appl
 ## Development
 
 - [Architecture](ARCHITECTURE.md): skill responsibilities, reference ownership, and adding categories.
-- [Evaluation](EVALUATION.md): the two scaffold scenarios and how to run them with OpenAI's Plugin Eval.
+- [Evaluation](EVALUATION.md): the available checks and how to run them with OpenAI's Plugin Eval.
