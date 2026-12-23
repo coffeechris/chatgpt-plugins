@@ -25,7 +25,7 @@ Difficulty is roughly comparable to the reference examples, with flexibility; ge
 
 ## Reference examples
 
-Each category ships with its own curated Markdown reference examples. You do not need to supply examples for ordinary use once they are bundled. The [basic data structures catalog](skills/basic-data-structures/references/questions.md) links to map and list examples used for calibration. The collection is not exhaustive: new questions can have different problem types and solutions, provided basic data structures remain central.
+Each category ships with its own curated Markdown reference examples. You do not need to supply examples for ordinary use once they are bundled. The [basic data structures catalog](skills/basic-data-structures/references/questions.md) links to list, map, and set examples used for calibration. The collection is not exhaustive: new questions can have different problem types and solutions, provided basic data structures remain central.
 
 To add or improve bundled references, submit a pull request to this repository with changes to the relevant category's reference catalog. Accepted changes become part of a subsequent plugin update.
 
