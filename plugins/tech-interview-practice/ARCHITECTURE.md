@@ -6,7 +6,7 @@ One plugin contains an entry skill and a skill for each problem category. This k
 
 - `tech-interview-practice` guides category selection and loads the selected category skill, preserving the user's session preferences.
 - `basic-data-structures` generates questions and conducts interviews, requested hints, and post-session coaching for arrays, lists, maps, and sets. It can also be invoked directly.
-- Each category has its own set of reference questions bundled with the plugin. Its skill uses those reference questions to generate similar practice questions focused on that category. Reference questions are not shared across categories. Permanent additions and edits go through repository pull requests. Examples supplied in a conversation are temporary session inputs and do not update the bundled questions.
+- Each category has its own set of reference questions bundled with the plugin. Its skill uses those examples to calibrate category alignment and approximate difficulty, not to restrict generation to their algorithms. The collection need not cover every allowed problem type. Reference questions are not shared across categories. Permanent additions and edits go through repository pull requests. Examples supplied in a conversation are temporary session inputs and do not update the bundled questions.
 - `references/interview-protocol.md` defines the shared interview lifecycle, hint progression, and debrief.
 
 ## Layout
@@ -39,8 +39,8 @@ Use the native Plugin Eval checks to inspect generated question quality, then re
 ## Add a category
 
 1. Add a skill under `skills/<category-name>/` that defines the category's scope and follows the shared [interview protocol](references/interview-protocol.md).
-2. Bundle that category's reference questions in its own `references/` directory. The skill must use them to generate similar practice questions for that category.
+2. Bundle that category's reference questions in its own `references/` directory. The skill uses them to calibrate core category skills and approximate difficulty while allowing different problem types and reasoning patterns.
 3. Add the category to the entry skill's available-categories table and the plugin README's skills table.
 4. Add a basic check to the existing Plugin Eval benchmark configuration. Run it and review the response before presenting the new category for review.
 
-Planned categories include advanced data structures (priority queues and tree maps), greedy algorithms, and binary search and sorting. System design is deferred.
+Future category plans are tracked in the [roadmap](../../ROADMAP.md#tech-interview-practice).

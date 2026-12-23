@@ -2,11 +2,13 @@
 
 A marketplace of plugins I develop for ChatGPT Web and Codex, based on workflows I use regularly.
 
+See the [roadmap](ROADMAP.md) for future scope.
+
 ## Plugins
 
 | Plugin | Description | Category | Status |
 | --- | --- | --- | --- |
-| [Tech Interview Practice](plugins/tech-interview-practice/README.md) | Coding interview practice with reference-based questions, requested hints, and post-session coaching. | Education & Research | Initial map and list references |
+| [Tech Interview Practice](plugins/tech-interview-practice/README.md) | Coding interview practice with category-focused questions, requested hints, and post-session coaching. | Education & Research | Initial map and list references |
 
 ## Install
 
