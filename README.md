@@ -2,6 +2,8 @@
 
 A marketplace of plugins I develop for ChatGPT Web and Codex, based on workflows I use regularly.
 
+See the [roadmap](ROADMAP.md) for future scope.
+
 ## Plugins
 
 | Plugin | Description | Category | Status |

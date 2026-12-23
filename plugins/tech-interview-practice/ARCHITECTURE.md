@@ -43,4 +43,4 @@ Use the native Plugin Eval checks to inspect generated question quality, then re
 3. Add the category to the entry skill's available-categories table and the plugin README's skills table.
 4. Add a basic check to the existing Plugin Eval benchmark configuration. Run it and review the response before presenting the new category for review.
 
-Planned categories include advanced data structures (priority queues and tree maps), greedy algorithms, and binary search and sorting. System design is deferred.
+Future category plans are tracked in the [roadmap](../../ROADMAP.md#tech-interview-practice).
