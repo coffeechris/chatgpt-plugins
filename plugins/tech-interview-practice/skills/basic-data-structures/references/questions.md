@@ -1,8 +1,15 @@
 # Basic data structures reference catalog
 
-No reference questions have been supplied yet. Ask the user for their Markdown examples before generating questions.
+Read both reference questions before generating a practice question. Use their reasoning patterns to keep generated questions focused on basic data structures.
 
-Contributors: submit bundled reference additions through a pull request. Add examples below, or put each in a separate Markdown file in this directory and link it here. Read all linked examples before selecting a basis for generation. Replace this notice once real examples are present.
+| Reference | Primary competency |
+| --- | --- |
+| [Inventory command processor](map-inventory-command-processor.md) | Map updates and state management over an ordered command sequence. |
+| [Order fulfillment](list-order-fulfillment.md) | Coordinated traversal of two lists using independent indexes and remaining quantities. |
+
+These are two reference examples within the same `basic-data-structures` skill, not separate skills. Do not reveal the reference's intended approach or interviewer notes when presenting a generated question.
+
+Submit bundled reference additions or edits through a pull request. Keep each question in a separate Markdown file in this directory and link it here. Conversation examples are temporary inputs and do not change these files.
 
 ## Suggested format for each example
 
