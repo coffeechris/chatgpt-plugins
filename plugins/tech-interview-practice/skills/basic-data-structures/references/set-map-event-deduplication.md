@@ -91,4 +91,4 @@ Use this reference to calibrate those basic data-structure skills and approximat
 
 ## Source
 
-Reconstructed by Christopher Jordan from an earlier discussion titled “Exercise 4: Event Deduplication and Aggregation,” with `ingestEvent` renamed to `processEvent`. The supplied example was newly constructed; the original conversation URL and verbatim statement were not available. The complete reference is included here so the plugin does not depend on that conversation.
+Reconstructed by Christopher Jordan from an earlier discussion titled “Exercise 4: Event Deduplication and Aggregation”
