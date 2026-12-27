@@ -1,13 +1,14 @@
 # Basic data structures reference catalog
 
-Read both reference questions to calibrate the intended data-structure skills and approximate difficulty. They illustrate the category; they do not limit generation to their problem types, algorithms, or output formats. Generate varied tasks whose core solution uses basic data structures, even when that task has no matching reference.
+Read the reference questions to calibrate the intended data-structure skills and approximate difficulty. They illustrate the category; they do not limit generation to their problem types, algorithms, or output formats. Generate varied tasks whose core solution uses basic data structures, even when that task has no matching reference.
 
 | Reference | Primary competency |
 | --- | --- |
 | [Inventory command processor](map-inventory-command-processor.md) | Map updates and state management over an ordered command sequence. |
 | [Order fulfillment](list-order-fulfillment.md) | Coordinated traversal of two lists using independent indexes and remaining quantities. |
+| [Event deduplication and aggregation](set-map-event-deduplication.md) | Set membership for lifetime deduplication and map-based customer/event-type aggregation in a stateful service. |
 
-These are two reference examples within the same `basic-data-structures` skill, not separate skills. Do not reveal the reference's intended approach or interviewer notes when presenting a generated question.
+These are reference examples within the same `basic-data-structures` skill, not separate skills. Do not reveal the reference's intended approach or calibration notes when presenting a generated question.
 
 Submit bundled reference additions or edits through a pull request. Keep each question in a separate Markdown file in this directory and link it here. Conversation examples are temporary inputs and do not change these files.
 
