@@ -7,7 +7,8 @@ Future scope for this marketplace. These are possible next steps, not implemente
 ### Next slices
 
 1. Develop one or two advanced data structures reference questions and add the category skill.
-2. Use the plugin for basic and advanced data structures practice, tuning the instructions from actual sessions. Keep eval coverage small initially, adding cases for specific behaviors that need protecting.
+2. Use the plugin for basic and advanced data structures practice, tuning the instructions from actual sessions.
+   - Once practice gives us confidence in the tuned prompts, expand eval coverage for the supported requests and interview behaviors. Keep the current suite small until then.
 3. Start adding reference questions and skills for algorithm categories once that practice has informed the instructions.
 
 ### Refine the current experience
